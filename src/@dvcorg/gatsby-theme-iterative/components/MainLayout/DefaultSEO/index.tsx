@@ -155,8 +155,7 @@ const SEO: React.FC<ISEOProps> = ({
       <script
         defer
         data-domain="cml.dev"
-        src="/pl/js/plausible.outbound-links.js"
-        data-api="/pl/api/event"
+        src="https://plausible.io/js/script.outbound-links.js"
       ></script>
     </Helmet>
   )

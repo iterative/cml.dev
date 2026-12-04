@@ -1,35 +1,13 @@
-import { useEffect, useState } from 'react'
 import { useStaticQuery, graphql } from 'gatsby'
-import fetch from 'isomorphic-fetch'
 
-export default function useStars(): number | null {
-  // Get the amount of stars from build time
-  const staticStars = useStaticQuery(graphql`
+// The star count is fetched at build time; the scheduled Pages build keeps it
+// reasonably fresh without needing a server-side API.
+export default function useStars(): string | null {
+  return useStaticQuery(graphql`
     query GithubStarsQuery {
       staticGithubData {
         stars
       }
     }
   `).staticGithubData.stars
-
-  // Maintain an updatable state so we can update stars on delivery
-  const [stars, setStars] = useState(null)
-
-  // Run an IIFE to update from the server on the client side.
-  useEffect(() => {
-    ;(async (): Promise<void> => {
-      const res = await fetch(`/api/github/stars?repo=cml`)
-      if (res.status === 200) {
-        const json = await res.json()
-        setStars(json.stars)
-      } else {
-        console.warn(
-          `Stars update response status was ${res.status}! Using static value.`
-        )
-        setStars(staticStars)
-      }
-    })()
-  }, [])
-
-  return stars
 }

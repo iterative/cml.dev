@@ -5,9 +5,6 @@ const path = require('path')
 
 require('./config/prismjs/usage')
 
-const apiMiddleware = require('@dvcorg/websites-server/src/middleware/api')
-const redirectsMiddleware = require('@dvcorg/websites-server/src/middleware/redirects')
-
 const title = 'CML · Continuous Machine Learning'
 const description =
   'Bring DevOps practices to your projects for automatic, reproducible, and fast machine learning.'
@@ -26,7 +23,10 @@ const plugins = [
   {
     resolve: '@dvcorg/gatsby-theme-iterative',
     options: {
-      glossaryInstanceName: false
+      glossaryInstanceName: false,
+      // GitHub Pages can't proxy /pl to Plausible, so talk to it directly
+      plausibleSrc: 'https://plausible.io/js/script.outbound-links.js',
+      plausibleAPI: 'https://plausible.io/api/event'
     }
   },
   {
@@ -120,14 +120,8 @@ module.exports = {
     author: 'Iterative',
     keywords,
     title,
-    siteUrl: process.env.HEROKU_APP_NAME
-      ? `https://${process.env.HEROKU_APP_NAME}.herokuapp.com`
-      : 'https://cml.dev',
+    siteUrl: 'https://cml.dev',
     twitterUsername: '@DVCorg',
     titleTemplate: '%s | CML'
-  },
-  developMiddleware: app => {
-    app.use(redirectsMiddleware)
-    app.use('/api', apiMiddleware)
   }
 }

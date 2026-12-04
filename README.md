@@ -24,7 +24,19 @@ yarn
 
 With the setup finished, you can now spin up the development server at
 <http://localhost:8000> with `yarn develop` or try a full local build at
-<http://localhost:9000> with `yarn build && gatsby serve`.
+<http://localhost:9000> with `yarn build && yarn serve`.
+
+## Deployment
+
+The site is fully static and is deployed to GitHub Pages by
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push to
+`master` (and weekly, to refresh the GitHub star count).
+
+There is no server: legacy URLs listed in
+[`redirects-list.json`](redirects-list.json) are turned into HTML redirect pages
+at build time, and pattern redirects (like `/docs/*`) are handled client-side
+from the 404 page. See
+[`src/gatsby/static-hosting.js`](src/gatsby/static-hosting.js).
 
 # Getting help
 
