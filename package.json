@@ -44,7 +44,7 @@
     "yarn": "4.x"
   },
   "dependencies": {
-    "@dvcorg/gatsby-theme-iterative": "0.3.25",
+    "@dvcorg/gatsby-theme-iterative": "0.3.27",
     "@emotion/react": "11.10.5",
     "@emotion/styled": "11.10.5",
     "@mdx-js/react": "2.2.1",
